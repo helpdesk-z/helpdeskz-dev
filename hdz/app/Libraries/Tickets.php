@@ -303,6 +303,7 @@ class Tickets
         $customFieldsModel = new CustomFields();
         $q = $customFieldsModel->where('departments','')
             ->orLike('departments', '"'.$department_id.'"')
+            ->orderBy('display','asc')
             ->get();
         if($q->resultID->num_rows == 0){
             return null;
