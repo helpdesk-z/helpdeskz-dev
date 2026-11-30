@@ -46,7 +46,7 @@ class MailFetcher
                 $mailbox->setAttachmentsDir($this->attachment_dir);
                 foreach ($mailsIds as $k => $v) {
                     $mail = $mailbox->getMail($mailsIds[$k]);
-                    $message = ($mail->textHtml) ? $this->cleanMessage($mail->textHtml) : $mail->textPlain;
+                    $message = ($mail->textHtml) ? $this->cleanMessage($mail->textHtml) : nl2br(esc($mail->textPlain));
                     $toTicket = $this->parseToTicket($mail->fromName, $mail->fromAddress, $mail->subject, $message, $email->department_id);
                     list($ticket_id, $message_id) = $toTicket;
                     //Attachments
@@ -117,7 +117,7 @@ class MailFetcher
         $subject = $message->getHeaderValue(HeaderConsts::SUBJECT);
         $body = $this->cleanMessage($message->getHtmlContent());
         if ($body == '') {
-            $body = $message->getTextContent();
+            $body = nl2br(esc($message->getTextContent()));
         }
 
         $emails = new Emails();
